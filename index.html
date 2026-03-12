@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register</title>
+
+<link rel="stylesheet" href="Untitled.css">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.0/build/css/intlTelInput.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1abc9c">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-512.png">
+</head>
+
+<body>
+
+<div class="box">
+<div class="login">
+<div class="loginBx">
+
+<h2>Register</h2>
+
+<input type="text" id="fname" placeholder="First Name" required>
+
+<input type="text" id="sname" placeholder="Second Name" required>
+
+<input id="phone" type="tel" placeholder="Phone number (without zero)" required>
+
+<button type="button" id="nextBtn">Next</button>
+
+</div>
+</div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@23.0.0/build/js/intlTelInput.min.js"></script>
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBWW5kT1GqpIGou84aOfmo3y0osUd7rRQ",
+authDomain: "zchat-7b59a.firebaseapp.com",
+projectId: "zchat-7b59a",
+storageBucket: "zchat-7b59a.firebasestorage.app",
+messagingSenderId: "391204652656",
+appId: "1:391204652656:web:7c88d2bfb7ca2261ecd6b5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const phoneInput = document.querySelector("#phone");
+
+const iti = window.intlTelInput(phoneInput,{
+initialCountry:"tz",
+separateDialCode:true,
+preferredCountries:["tz","ke","ug","us","gb"]
+});
+
+
+document.getElementById("nextBtn").addEventListener("click", async function(){
+
+let first = document.getElementById("fname").value;
+let second = document.getElementById("sname").value;
+
+let countryCode = iti.getSelectedCountryData().dialCode;
+let phone = "+" + countryCode + phoneInput.value;
+
+if(first === "" || second === "" || phoneInput.value === ""){
+alert("Fill all fields");
+return;
+}
+
+try{
+
+await addDoc(collection(db,"users"),{
+firstName:first,
+secondName:second,
+phone:phone,
+createdAt:new Date()
+});
+
+window.location.href="chat.html";
+
+}catch(error){
+
+alert(error.message);
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

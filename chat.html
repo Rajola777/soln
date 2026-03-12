@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat App</title>
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+    <div id="home-screen">
+        <header class="header">
+            <div class="top-bar">
+                <i class="fa-solid fa-bars nav-btn"></i>
+                <h1>Find Friend</h1>
+                <i class="fa-solid fa-magnifying-glass nav-btn"></i>
+            </div>
+            
+            <div class="filter-row">
+                <div class="filter-item active"><div class="icon-circle blue"><i class="fa-solid fa-user"></i></div><span>contacts</span></div>
+                <div class="filter-item"><div class="icon-circle white heart"><i class="fa-solid fa-heart"></i></div></div>
+                <div class="filter-item"><div class="icon-circle green"><i class="fa-solid fa-list-ul"></i></div></div>
+                <div class="filter-item"><div class="icon-circle red"><i class="fa-solid fa-location-dot"></i></div></div>
+                <div class="filter-item"><div class="icon-circle pink"><i class="fa-solid fa-person-dress"></i></div><span>chats</span></div>
+            </div>
+        </header>
+
+        <main class="content">
+            <div class="promo-banner" onclick="alert('Feature logic triggered!')">
+                Feature On Popular for $ 4.99
+            </div>
+            <p class="sub-instruction">Click on profile to start a chat</p>
+            <div id="user-list"></div>
+        </main>
+    </div>
+
+    <div id="chat-screen" class="hidden">
+        <header class="chat-header">
+            <i class="fa-solid fa-arrow-left" id="back-btn"></i>
+            <div class="chat-user-info">
+                <img src="" id="chat-avatar" class="mini-avatar">
+                <h3 id="chat-with-name">Username</h3>
+            </div>
+            <i class="fa-solid fa-video"></i>
+        </header>
+        <div class="chat-messages" id="message-box">
+            <div class="msg received">Habari! Karibu kwenye chat.</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" placeholder="Andika ujumbe..." id="msg-input">
+            <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="chat.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(() => console.log('Service Worker Registered'))
+    .catch((err) => console.log('Service Worker registration failed:', err));
+}
+</script>
+</body>
+</html>
